@@ -86,6 +86,10 @@ Phát hành một bản thì làm ba việc:
 2. merge vào `main`, gắn tag: `git tag v0.9.0 && git push origin v0.9.0`;
 3. tạo bản phát hành trên GitHub: `gh release create v0.9.0 --notes-file <mục changelog>`.
 
+Đăng bản phát hành xong thì workflow `release-zip` tự dựng `vina-me.zip` (thư mục `vina-me/` chứa `SKILL.md`, `references/`,
+`scripts/`, mẫu bộ nhớ) và gắn vào bản đó, để người dùng Claude trên web tải lên được ngay. Bản phát hành nào thiếu zip thì
+chạy tay workflow ấy ở tab Actions với tag của bản đó.
+
 ## Các script cài
 
 Mỗi việc có một script trong `scripts/`, cần việc nào thì chạy script đó; script chạy lại bao nhiêu lần cũng không sinh dòng,

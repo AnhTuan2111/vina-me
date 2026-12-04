@@ -1,5 +1,6 @@
 // Test cho learn-from-sessions.mjs, lint.mjs, secrets.mjs, feedback.mjs. Chạy: node --test tests/
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -685,3 +686,37 @@ test('remind.mjs in một dòng nhắc dùng vina-me cho hook UserPromptSubmit',
   assert.match(r.stdout, /vina-me/);
   assert.equal(r.stdout.trim().split('\n').length, 1);
 });
+
+// Đọc danh sách tệp trong zip từ central directory, để test chạy được cả trên Windows lẫn Ubuntu mà không cần lệnh unzip.
+function zipEntries(file) {
+  const buf = fs.readFileSync(file);
+  const end = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  let at = buf.readUInt32LE(end + 16);
+  const names = [];
+  for (let i = 0; i < buf.readUInt16LE(end + 10); i++) {
+    const nameLen = buf.readUInt16LE(at + 28);
+    names.push(buf.toString('utf8', at + 46, at + 46 + nameLen));
+    at += 46 + nameLen + buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
+  }
+  return names;
+}
+
+test('build-zip đặt mọi tệp dưới thư mục vina-me/, có SKILL.md và references, bỏ evals, tests, .github', () => {
+  const out = path.join(tmp(), 'vina-me.zip');
+  const r = spawnSync(process.execPath, [path.join(ROOT, '.github', 'scripts', 'build-zip.mjs'), '--out', out], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const names = zipEntries(out);
+  assert.ok(names.includes('vina-me/SKILL.md'));
+  assert.ok(names.includes('vina-me/references/core-rules.md'));
+  assert.ok(names.includes('vina-me/scripts/lint.mjs'));
+  assert.ok(names.every((n) => n.startsWith('vina-me/')));
+  assert.ok(!names.some((n) => /^vina-me\/(evals|tests|\.github|assets)\//.test(n)));
+});
+
+test('build-zip gặp option lạ thì dừng, không ghi tệp', () => {
+  const out = path.join(tmp(), 'vina-me.zip');
+  const r = spawnSync(process.execPath, [path.join(ROOT, '.github', 'scripts', 'build-zip.mjs'), '--outt', out], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.ok(!fs.existsSync(out));
+});
+
