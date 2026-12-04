@@ -1,0 +1,35 @@
+# Gắn vina-me.zip vào bản phát hành trên GitHub, để người dùng Claude trên web tải về là tải lên được ngay.
+# Chạy khi một bản phát hành được đăng. Bản phát hành cũ chưa có zip thì chạy tay ở tab Actions, nhập tag (ví dụ v0.29.0).
+name: release-zip
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag của bản phát hành cần gắn zip, ví dụ v0.29.0
+        required: true
+
+# gh release upload cần quyền ghi vào bản phát hành.
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # fetch-depth 0 kéo đủ tag, vì script lấy tệp từ commit của tag chứ không lấy từ commit đang checkout.
+      # Nhờ vậy chạy tay từ main cho một tag cũ vẫn được, dù tag cũ chưa có script này.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node .github/scripts/build-zip.mjs --ref "$TAG" --out vina-me.zip
+      # --clobber thay tệp zip cũ nếu bản phát hành đã có, nên chạy lại không lỗi.
+      - run: gh release upload "$TAG" vina-me.zip --clobber

@@ -5,6 +5,8 @@ dòng đầu của mục là dòng được in ra khi cập nhật.
 
 ## 0.30.0 (chưa phát hành)
 
+- Mỗi bản phát hành có sẵn tệp `vina-me.zip` để tải lên Claude trên web, ứng dụng desktop mà không phải đổi tên thư mục rồi
+  nén lại. Workflow `release-zip` dựng tệp này khi bản phát hành được đăng; bản cũ thì chạy tay workflow với tag của bản đó.
 - README mở bằng một cặp ví dụ lấy từ đề thử `evals/social-essay`: cùng Claude Sonnet viết bài blog về thói quen lướt TikTok
   tới khuya, bản chưa cài vina-me tự thêm chuyện người dùng chưa kể, bản đã cài chỉ kể lại những gì được đưa.
 

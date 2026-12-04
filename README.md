@@ -114,7 +114,8 @@ cài skill cho bạn. Thấy skill viết chưa ổn thì cứ chê ngay trong p
 ## Chỉ cài skill, không cần bộ nhớ
 
 - Claude Code, Codex, omp: `node scripts/install-skill.mjs` ở mục Cài là đủ; không chạy các script còn lại thì không có bộ nhớ.
-- Claude trên web, ứng dụng desktop: tải zip, đổi thư mục bên trong thành `vina-me`, nén lại rồi tải lên ở mục Skills.
+- Claude trên web, ứng dụng desktop: tải [`vina-me.zip`](https://github.com/AnhTuan2111/vina-me/releases/latest/download/vina-me.zip)
+  của bản phát hành mới nhất rồi tải lên ở mục Skills, không cần giải nén.
 - Agent khác có Agent Skills: chép thư mục `vina-me` (có `SKILL.md` ngay bên trong) vào thư mục skill của agent.
 - AI không có skill: dán `SKILL.md` vào phần chỉ dẫn hệ thống. Còn chỗ thì dán thêm ba tệp core-rules.md, machine-tells.md và
   punctuation.md trong thư mục `references/`.
