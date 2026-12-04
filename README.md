@@ -117,8 +117,10 @@ cài skill cho bạn. Thấy skill viết chưa ổn thì cứ chê ngay trong p
 - Claude trên web, ứng dụng desktop: tải [`vina-me.zip`](https://github.com/AnhTuan2111/vina-me/releases/latest/download/vina-me.zip)
   của bản phát hành mới nhất rồi tải lên ở mục Skills, không cần giải nén.
 - Agent khác có Agent Skills: chép thư mục `vina-me` (có `SKILL.md` ngay bên trong) vào thư mục skill của agent.
-- AI không có skill: dán `SKILL.md` vào phần chỉ dẫn hệ thống. Còn chỗ thì dán thêm ba tệp core-rules.md, machine-tells.md và
-  punctuation.md trong thư mục `references/`.
+- ChatGPT, Gemini và AI khác không có skill: dán [`custom-instructions/short.md`](custom-instructions/short.md) (gần 1.500
+  ký tự, vừa ô custom instructions 1.500 ký tự của ChatGPT bản miễn phí) hay
+  [`custom-instructions/long.md`](custom-instructions/long.md) (khoảng 3.600 ký tự, cho ChatGPT bản trả phí, Project, GPT
+  riêng, Gem của Gemini) vào phần chỉ dẫn. Hai bản này chỉ giữ luật viết, không có lệnh `/vina-me`, script hay hồ sơ dự thầu.
 
 ## Phát triển
 

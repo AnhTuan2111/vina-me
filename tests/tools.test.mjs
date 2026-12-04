@@ -720,3 +720,9 @@ test('build-zip gặp option lạ thì dừng, không ghi tệp', () => {
   assert.ok(!fs.existsSync(out));
 });
 
+// ChatGPT bản Free, Go cho 1.500 ký tự custom instructions, bản trả phí cho 5.000; đếm theo độ dài chuỗi.
+test('bản rút gọn cho ChatGPT, Gemini vừa ô custom instructions', () => {
+  const dir = path.join(ROOT, 'custom-instructions');
+  assert.ok(read(path.join(dir, 'short.md')).trim().normalize('NFC').length <= 1500);
+  assert.ok(read(path.join(dir, 'long.md')).trim().normalize('NFC').length <= 5000);
+});
