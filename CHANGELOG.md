@@ -3,7 +3,7 @@
 Mỗi bản phát hành có một tag `vX.Y.Z` và một mục ở đây. Máy đã cài bằng `scripts/setup.mjs` tự cập nhật lên tag mới nhất;
 dòng đầu của mục là dòng được in ra khi cập nhật.
 
-## 0.30.0 (chưa phát hành)
+## 0.30.0 (05/12/2026)
 
 - Mỗi bản phát hành có sẵn tệp `vina-me.zip` để tải lên Claude trên web, ứng dụng desktop mà không phải đổi tên thư mục rồi
   nén lại. Workflow `release-zip` dựng tệp này khi bản phát hành được đăng; bản cũ thì chạy tay workflow với tag của bản đó.
