@@ -2,6 +2,25 @@
 
 [![test](https://github.com/AnhTuan2111/vina-me/actions/workflows/test.yml/badge.svg)](https://github.com/AnhTuan2111/vina-me/actions/workflows/test.yml)
 
+Giả sử bạn nhờ AI viết một bài blog về thói quen lướt TikTok tới khuya, kèm vài chuyện có thật của mình, trong đó có
+câu "mình đã thử để điện thoại sạc ở bàn học xa giường, được 4 hôm thì bỏ vì sợ lỡ tin nhắn nhóm lớp". Cùng một AI (Claude Sonnet),
+cùng lời nhờ ấy, đây là đoạn nó viết về chuyện đó.
+
+Chưa cài vina-me:
+
+> Mình cũng đã thử chống lại. Mình để điện thoại sạc ở bàn học, cách xa giường, để có muốn lướt cũng phải ngồi dậy mới với
+> tới. Được bốn hôm, mình ngủ ngon hơn hẳn, sáng dậy đầu óc nhẹ tênh. Rồi đến hôm thứ năm, mình lại ôm điện thoại lên
+> giường...
+
+Đã cài vina-me:
+
+> Mình có thử chữa. Mình đem điện thoại ra sạc ở bàn học, xa giường, để nằm xuống thì không với tới được. Được 4 hôm thì
+> mình bỏ, vì sợ lỡ tin nhắn nhóm lớp...
+
+Bạn chưa hề kể là mấy hôm ấy ngủ ngon hơn, vậy mà bản đầu tự thêm câu "mình ngủ ngon hơn hẳn, sáng dậy đầu óc nhẹ tênh". Đăng
+lên blog thì người đọc tin đó là chuyện thật của bạn. Bản sau chỉ kể lại những gì bạn đã đưa, và giữ luôn lý do bạn bỏ cách
+ấy.
+
 Bạn nhờ AI viết một đoạn tiếng Việt, đọc lên là nhận ra ngay văn AI slop: câu nào cũng ngắn cũn như gạch đầu dòng, chữ thì
 to tát mà chẳng nói được gì cụ thể, hết đoạn lại chốt thêm một câu tổng kết. vina-me dạy agent viết khác đi, để câu sau nối
 vào câu trước như một người thật đang kể, dù là bài giảng, báo cáo gửi sếp, bài văn nghị luận, văn bản hành chính, email

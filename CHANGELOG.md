@@ -3,6 +3,11 @@
 Mỗi bản phát hành có một tag `vX.Y.Z` và một mục ở đây. Máy đã cài bằng `scripts/setup.mjs` tự cập nhật lên tag mới nhất;
 dòng đầu của mục là dòng được in ra khi cập nhật.
 
+## 0.30.0 (chưa phát hành)
+
+- README mở bằng một cặp ví dụ lấy từ đề thử `evals/social-essay`: cùng Claude Sonnet viết bài blog về thói quen lướt TikTok
+  tới khuya, bản chưa cài vina-me tự thêm chuyện người dùng chưa kể, bản đã cài chỉ kể lại những gì được đưa.
+
 ## 0.29.0 (28/11/2026)
 
 - Tệp mới `references/essays.md` cho nghị luận văn học, nghị luận xã hội, bài cảm nhận, blog kể chuyện: dàn ý theo sách
