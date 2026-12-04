@@ -7,6 +7,9 @@ dòng đầu của mục là dòng được in ra khi cập nhật.
 
 - Mỗi bản phát hành có sẵn tệp `vina-me.zip` để tải lên Claude trên web, ứng dụng desktop mà không phải đổi tên thư mục rồi
   nén lại. Workflow `release-zip` dựng tệp này khi bản phát hành được đăng; bản cũ thì chạy tay workflow với tag của bản đó.
+- Thêm `custom-instructions/short.md` (gần 1.500 ký tự, vừa ô custom instructions của ChatGPT bản miễn phí) và
+  `custom-instructions/long.md` (khoảng 3.600 ký tự) cho ChatGPT, Gemini và AI không có skill: bảy điều cốt lõi, luật dấu
+  câu, xưng hô, lời trả trong chat, sửa văn, thư công việc.
 - README mở bằng một cặp ví dụ lấy từ đề thử `evals/social-essay`: cùng Claude Sonnet viết bài blog về thói quen lướt TikTok
   tới khuya, bản chưa cài vina-me tự thêm chuyện người dùng chưa kể, bản đã cài chỉ kể lại những gì được đưa.
 
