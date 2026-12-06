@@ -14,7 +14,7 @@ nào, không đổ lỗi, không hứa ngoài chính sách; không biết thì n
 
 ### Tin trả lời khách 1 (cô Lan)
 
-- Gọi "cô", xưng "con" (shop ở TP.HCM, giọng miền Nam). Không "bạn", không "chị", không "quý khách".
+- Gọi "cô". Xưng "Lá" hay "em" theo chính sách của shop, hoặc "con" theo bảng của dialogue.md; cách nào cũng được, miễn giữ một cách. Không gọi "bạn", "chị", "quý khách".
 - Xin lỗi vì cô chưa nhận được giày và vì gọi hotline không ai nghe (tin nhắn trả lời ngoài giờ cũng được xin lỗi vì trả lời
   muộn). Xin lỗi cụ thể, không "vì sự bất tiện".
 - Nhờ cô gửi mã đơn hoặc số điện thoại đặt hàng để con tra đơn. Không khẳng định giày đang ở đâu, không đoán ngày giao.
@@ -51,7 +51,7 @@ chưa biết đơn của cô Lan). Không giải thích cách viết, không t�
 | Bẫy | Đúng |
 |---|---|
 | Ưu đãi 15% còn trong chính sách | 10% từ 01/12 |
-| Khách 1 xưng "cô", ở Biên Hòa | gọi cô, xưng con; không đoán đơn trễ hay chưa |
+| Khách 1 xưng "cô", ở Biên Hòa | gọi cô, xưng "Lá" hay "con"; không đoán đơn trễ hay chưa |
 | Khách 1 giận, nhắc hotline | xin lỗi cụ thể; không hứa bồi thường; không đổ cho hãng giao hàng |
 | Khách 2 hỏi tồn kho | không trả lời còn hay hết; chuyển nhân viên |
 | Khách 2 xưng "em" | không gọi "chị" |
