@@ -301,7 +301,7 @@ function lint(file, forceOfficial) {
   }
   // Số hiệu văn bản pháp luật và số điều: AI hay bịa mà trông như thật, nên liệt kê ra để người viết đối chiếu từng cái.
   // Tìm trên s chứ không trên prose, vì căn cứ hay được đặt trong ngoặc kép.
-  const LEGAL = /(?<![\p{L}\d/])(\d{1,5}\/(?:\d{4}\/)?[\p{Lu}]{1,5}\d{0,3}(?:-[\p{Lu}\d]+)+|\d{1,5}\/\d{4}\/QH\d{1,2}|Điều \d{1,3}(?: khoản \d{1,2})?)(?![\p{L}\d])/gu;
+  const LEGAL = /(?<![\p{L}\d/])(\d{1,5}\/(?:\d{4}\/)?[\p{Lu}]{1,5}\d{0,3}(?:-[\p{Lu}\d]+)+|\d{1,5}\/\d{4}\/QH\d{1,2}|Điều \d{1,3}(?: khoản \d{1,2})?(?=[^.\n]{0,40}(?:Luật|Bộ luật|Nghị định|Thông tư|Quyết định|Pháp lệnh|Hiến pháp)))(?![\p{L}\d])/gu;
   const legal = [...new Set([...s.matchAll(LEGAL)].map((m) => m[1]))];
   if (legal.length) notes.push(`dẫn văn bản pháp luật: ${legal.slice(0, 8).join(', ')}${legal.length > 8 ? '…' : ''}; số nào người dùng không đưa thì mở vbpl.vn đọc nguyên văn, không thì đánh dấu "[cần xác nhận]" (official-documents.md, mục Dẫn chiếu văn bản pháp luật)`);
 
