@@ -1,0 +1,14 @@
+{
+  "name": "vina-me",
+  "description": "Skill viết và sửa văn tiếng Việt cho lưu loát, không thành văn AI slop.",
+  "owner": {
+    "name": "AnhTuan2111"
+  },
+  "plugins": [
+    {
+      "name": "vina-me",
+      "source": "./",
+      "description": "Viết và sửa văn tiếng Việt cho lưu loát, không thành văn AI slop."
+    }
+  ]
+}

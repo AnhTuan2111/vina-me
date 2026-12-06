@@ -23,13 +23,29 @@ lên blog thì người đọc tin đó là chuyện thật của bạn. Bản s
 
 Bạn nhờ AI viết một đoạn tiếng Việt, đọc lên là nhận ra ngay văn AI slop: câu nào cũng ngắn cũn như gạch đầu dòng, chữ thì
 to tát mà chẳng nói được gì cụ thể, hết đoạn lại chốt thêm một câu tổng kết. vina-me dạy agent viết khác đi, để câu sau nối
-vào câu trước như một người thật đang kể, dù là bài giảng, báo cáo gửi sếp, bài văn nghị luận, văn bản hành chính, email
-hay tệp Word. Cùng cách viết ấy, cộng thêm các script dựng tệp Word và soát lỗi, agent còn làm được phần kỹ thuật của hồ sơ
-dự thầu. Cài thêm bộ nhớ dùng chung thì Claude Code, Codex và omp cùng nhớ điều đã dặn, nên dặn agent một lần là đủ.
+vào câu trước như một người thật đang kể, dù là bài giảng, báo cáo gửi sếp, bài văn nghị luận, văn bản hành chính, email,
+bài đăng bán hàng, tin trả lời khách, bản dịch từ tiếng Anh hay tệp Word. Cùng cách viết ấy, cộng thêm các script dựng tệp
+Word và soát lỗi, agent còn làm được phần kỹ thuật của hồ sơ dự thầu. Cài thêm bộ nhớ dùng chung thì Claude Code, Codex và
+omp cùng nhớ điều đã dặn, nên dặn agent một lần là đủ.
+
+Muốn xem máy bắt được gì trước khi cài thì dán một đoạn văn vào trang
+[Soát văn tiếng Việt](https://anhtuan2111.github.io/vina-me/try/). Trang chạy lint của vina-me ngay trên trình duyệt, văn
+bản không gửi đi đâu.
 
 ## Cài
 
-Cần Node 18 trở lên và git. Lấy vina-me về rồi cài skill, đây là phần ai cũng cần:
+Dùng Claude Code thì cách nhanh nhất là cài thành plugin, gõ hai lệnh này trong một phiên:
+
+```text
+/plugin marketplace add AnhTuan2111/vina-me
+/plugin install vina-me@vina-me
+```
+
+Cài theo cách này thì lệnh gõ tay là `/vina-me:vina-me` thay cho `/vina-me`; còn khi bạn nhờ viết tiếng Việt, agent vẫn tự
+dùng skill. Dùng Cursor, Codex, Gemini CLI hay agent khác thì cài bằng `npx skills add AnhTuan2111/vina-me`. Hai cách này
+chỉ cài skill. Muốn có thêm lời nhắc ở mỗi tin, bộ nhớ dùng chung hay tự cập nhật thì cài theo cách đầy đủ dưới đây.
+
+Cách đầy đủ cần Node 18 trở lên và git. Lấy vina-me về rồi cài skill, đây là phần ai cũng cần:
 
 ```bash
 git clone https://github.com/AnhTuan2111/vina-me.git

@@ -783,3 +783,40 @@ test('lint bắt chữ gõ theo Unicode tổ hợp; --nfc đổi tệp sang dự
   assert.doesNotMatch(out, /tổ hợp/);
   assert.equal(fs.readFileSync(file, 'utf8'), 'Hòa đọc lại tài liệu này trước khi gửi cho cả nhóm ở văn phòng.\n'.normalize('NFC'));
 });
+
+test('plugin.json cùng số phiên bản với SKILL.md, marketplace trỏ về thư mục gốc', () => {
+  const skill = read(path.join(ROOT, 'SKILL.md'));
+  const version = skill.match(/version: "([^"]+)"/)[1];
+  const plugin = JSON.parse(read(path.join(ROOT, '.claude-plugin', 'plugin.json')));
+  assert.equal(plugin.name, 'vina-me');
+  assert.equal(plugin.version, version);
+  const market = JSON.parse(read(path.join(ROOT, '.claude-plugin', 'marketplace.json')));
+  assert.deepEqual(market.plugins.map((p) => [p.name, p.source]), [['vina-me', './']]);
+});
+
+test('try/try.js chạy được lint.mjs: lint chỉ import node:fs, đúng một dòng, và chạy qua fs giả', async () => {
+  const src = read(path.join(ROOT, 'scripts', 'lint.mjs'));
+  assert.deepEqual(src.match(/^import .*$/gm), ["import fs from 'node:fs';"]);
+  const patched = src.replace(/^import fs from 'node:fs';$/m, 'const fs = globalThis.__vinaFs;');
+  const body = 'Siêu phẩm đẳng cấp đã có mặt, nhanh tay đặt hàng kẻo lỡ nhé.\n';
+  globalThis.__vinaFs = { readFileSync: () => body, existsSync: () => true, writeFileSync() {} };
+  const real = { process: globalThis.process, log: console.log };
+  const out = [];
+  globalThis.process = { argv: ['node', 'lint.mjs', 'bai-viet.md'], exit: (c) => { throw new Error('exit ' + c); } };
+  console.log = (...a) => out.push(a.join(' '));
+  try {
+    await import('data:text/javascript;base64,' + Buffer.from(patched).toString('base64'));
+  } finally {
+    globalThis.process = real.process;
+    console.log = real.log;
+  }
+  assert.match(out.join('\n'), /- chữ khen, lời giục của quảng cáo: siêu phẩm, đẳng cấp/);
+});
+
+test('description của SKILL.md đặt trong ngoặc đơn YAML và không quá 1024 ký tự, để trình đọc YAML chặt (npx skills) đọc được', () => {
+  const line = read(path.join(ROOT, 'SKILL.md')).split('\n')[2];
+  const m = line.match(/^description: '(.*)'$/);
+  assert.ok(m, 'description phải đặt trong ngoặc đơn, vì giá trị có dấu hai chấm theo sau là dấu cách');
+  assert.ok(!/(?<!')'(?!')/.test(m[1]), 'dấu nháy đơn bên trong phải viết đôi');
+  assert.ok(m[1].length <= 1024);
+});
