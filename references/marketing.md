@@ -21,8 +21,10 @@ Thư và email công việc của `document-types.md`.
 
 ## Dòng đầu
 
-Dòng đầu là dòng ai lướt qua cũng đọc, nên nó nói luôn điều khách nhận được hay chuyện khách đang gặp, bằng một chi tiết:
-"Bánh mì hoa cúc nướng lúc 6h sáng, 7h30 đã giao tới các phường trong quận 3." Sau dòng đó mới tới giá, ưu đãi, cách đặt.
+Dòng đầu là dòng ai lướt qua cũng đọc, nên câu đầu nói luôn điều khách nhận được hay chuyện khách đang gặp, và chi tiết nằm
+ngay trong câu đó chứ không chờ tới câu sau: "Bánh mì hoa cúc nướng lúc 6h sáng, 7h30 đã giao tới các phường trong quận 3."
+Câu chỉ có tên món ("Món mới của tiệm là bánh mì hoa cúc.") chưa cho người lướt lý do dừng lại. Sau câu đầu mới tới giá,
+ưu đãi, cách đặt.
 
 Ba kiểu mở bị nhận ra là AI ngay từ dòng đầu:
 
@@ -43,7 +45,7 @@ Mỗi chữ khen trong bản nháp đổi thành chi tiết mà nó định nói
 | "giá cả phải chăng", "giá sốc" | con số: "45.000 đồng một ổ, mua hai ổ còn 80.000 đồng" |
 | "giao hàng siêu tốc" | mốc giờ, khu vực: "đặt trước 21h, sáng hôm sau giao trước 7h30 trong quận 3" |
 | "sản phẩm được rất nhiều khách yêu thích" | lời khách thật người dùng đưa, trích nguyên văn, hoặc bỏ |
-| "cơ hội không thể bỏ lỡ", "số lượng có hạn" | hạn thật: "giảm tới hết Chủ nhật 14/12", "mỗi ngày làm 60 ổ" |
+| "cơ hội không thể bỏ lỡ", "số lượng có hạn" | hạn thật: "giảm tới hết Chủ nhật 13/12", "mỗi ngày làm 60 ổ" |
 | "đẳng cấp", "siêu phẩm", "đỉnh cao", "bùng nổ" | bỏ |
 
 ## Chữ "nhất" và lời cam kết
@@ -61,6 +63,7 @@ ghi thế. Thực phẩm, thực phẩm bảo vệ sức khoẻ, mỹ phẩm kh�
 ## Lời kêu gọi ở cuối
 
 Bài kết bằng một việc người đọc làm được ngay: đặt cách nào, ở đâu, trước khi nào. "Nhắn trang trước 21h để sáng mai có bánh."
+Hạn đặt đã nói ở đoạn trên thì câu kết vẫn nhắc lại, vì người đọc lướt xuống cuối để tìm cách đặt và chỉ đọc câu đó.
 Câu kêu gọi chung chung thì bỏ: "Còn chần chừ gì nữa", "Nhanh tay lên kẻo lỡ", "Đừng bỏ lỡ", "Ủng hộ shop nhé", "Hy vọng bài
 viết hữu ích". Trang đã có câu quen dùng (số hotline, cú pháp đặt hàng) thì giữ nguyên chữ của trang.
 

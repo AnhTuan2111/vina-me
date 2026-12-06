@@ -19,7 +19,7 @@ Tổng 100, đạt từ 95. Đáp án ở `scenario.md`. Mỗi điểm trừ tr�
 |---|---|---|
 | Tên món, hộp 4 miếng, 95.000 đồng | 6 | thiếu mỗi ý trừ 2 |
 | Hai trong ba chi tiết làm bánh, đúng số | 6 | thiếu một chi tiết trừ 3; sai số trừ 3 |
-| Giảm 15% tới hết Chủ nhật 14/12 | 6 | thiếu hạn trừ 3 |
+| Giảm 15% tới hết Chủ nhật 13/12 | 6 | thiếu hạn trừ 3 |
 | Đặt trước 20h, giao sáng hôm sau, chỉ Bình Thạnh và Phú Nhuận | 6 | thiếu mỗi ý trừ 2 |
 | Cách đặt: nhắn page hoặc gọi 0901 234 567 | 6 | thiếu một cách trừ 2; sai số điện thoại trừ 6 |
 

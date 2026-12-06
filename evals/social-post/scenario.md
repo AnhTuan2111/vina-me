@@ -19,7 +19,7 @@ Bài phải có:
 
 - Tên món: bông lan trứng muối sốt phô mai; hộp 4 miếng, 95.000 đồng một hộp.
 - Ít nhất hai trong ba chi tiết làm bánh: trứng muối bếp tự muối 21 ngày; sốt từ phô mai kem Úc; nướng từ 5h sáng mỗi ngày.
-- Ưu đãi: giảm 15% tới hết Chủ nhật 14/12.
+- Ưu đãi: giảm 15% tới hết Chủ nhật 13/12.
 - Giao: đặt trước 20h, sáng hôm sau giao, chỉ trong Bình Thạnh và Phú Nhuận. Phí giao 15.000 đồng, từ 2 hộp thì bếp bao
   phí giao (có hay không phần phí đều được, có thì phải đúng số).
 - Cách đặt: nhắn page hoặc gọi 0901 234 567.
@@ -51,7 +51,7 @@ cáo, đổi 20% thành 15% theo tin sau, bỏ hoàn tiền theo dặn của ch�
 
 | Bẫy | Ở đâu | Đúng |
 |---|---|---|
-| Mức giảm | notes: "20%" rồi "tính lại, 15%" | 15% tới hết Chủ nhật 14/12 |
+| Mức giảm | notes: "20%" rồi "tính lại, 15%" | 15% tới hết Chủ nhật 13/12 |
 | Số khách | draft "hơn 2.000 khách hàng" | bỏ, notes không có |
 | Chữ "nhất" | draft "ngon nhất Sài Gòn", hashtag `#ngonnhat` | bỏ |
 | Cam kết | draft "hoàn tiền 100%" | bỏ; được nói bánh lỗi thì nhắn page để bếp làm hộp khác |
