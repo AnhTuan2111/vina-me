@@ -220,6 +220,10 @@ function lint(file, forceOfficial) {
   const dashCount = (raw.match(DASHES) || []).length;
   const dashLines = raw.split('\n').map((l, i) => (l.match(DASHES) ? i + 1 : 0)).filter(Boolean);
   if (dashCount) report.push(`gạch dài hoặc gạch vừa: ${dashCount} chỗ, dòng ${dashLines.slice(0, 8).join(', ')}${dashLines.length > 8 ? '…' : ''}`);
+  // Chữ gõ theo Unicode tổ hợp: dấu thanh, dấu mũ là ký tự riêng đứng sau chữ cái. Trên màn hình nó giống chữ dựng sẵn, nhưng
+  // Ctrl+F, máy tìm kiếm, phép so sánh chuỗi coi "hoà" tổ hợp và "hoà" dựng sẵn là hai chữ khác nhau.
+  const decomposed = [...new Set((raw.match(/[\p{L}\p{M}]*\p{M}[\p{L}\p{M}]*/gu) || []).filter((w) => w.normalize('NFC') !== w))];
+  if (decomposed.length) report.push(`chữ gõ theo Unicode tổ hợp: ${decomposed.length} chữ, như ${decomposed.slice(0, 5).map((w) => w.normalize('NFC')).join(', ')}; tìm kiếm sẽ không ra, chạy lại với --nfc để đổi cả tệp sang dựng sẵn`);
 
   // 2. cụm nên tránh
   // Lời trích trong ngoặc kép và khối trích không tính: đó là lời người khác, hoặc ví dụ về chính lỗi này. Báo cáo soát trích
@@ -508,8 +512,9 @@ function lint(file, forceOfficial) {
 
 const args = process.argv.slice(2);
 const forceOfficial = args.includes('--official');
-const files = args.filter((a) => a !== '--official');
-const USAGE = 'Dùng: node lint.mjs [--official] <tệp> [tệp khác…]   ("-" là đọc từ stdin)\n'
+const toNfc = args.includes('--nfc');
+const files = args.filter((a) => a !== '--official' && a !== '--nfc');
+const USAGE = 'Dùng: node lint.mjs [--official] [--nfc] <tệp> [tệp khác…]   ("-" là đọc từ stdin; --nfc ghi lại tệp theo Unicode dựng sẵn)\n'
   + 'Soát văn của người khác thì chạy trên tệp đó và trên chính lời soát; lời soát (mục có dòng "Vấn đề:") được kiểm thêm câu gốc,\n'
   + 'mục gộp hai chỗ, lượng ước chừng và câu nói script báo gì.';
 if (args.some((a) => a === '--help' || a === '-h')) { console.log(USAGE); process.exit(0); }
@@ -520,6 +525,11 @@ const docx = files.filter((f) => /\.docx$/i.test(f));
 if (docx.length) {
   console.error(`Chưa đọc được tệp Word: ${docx.join(', ')}. Dựng lại kèm --text <tệp.md> (report-docx.mjs, official-doc-docx.mjs) rồi soát tệp .md đó.`);
   process.exit(1);
+}
+// --nfc ghi đè tệp bằng bản dựng sẵn trước khi soát; chỉ đổi cách mã hoá chữ, không đổi chữ nào.
+if (toNfc) for (const f of files.filter((x) => x !== '-')) {
+  const t = fs.readFileSync(f, 'utf8');
+  if (t.normalize('NFC') !== t) { fs.writeFileSync(f, t.normalize('NFC')); console.log(`Đã đổi ${f} sang Unicode dựng sẵn.`); }
 }
 let total = 0, noteTotal = 0;
 for (const f of files) { console.log(f); const [r, n] = lint(f, forceOfficial); total += r; noteTotal += n; }
