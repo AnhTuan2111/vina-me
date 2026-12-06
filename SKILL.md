@@ -78,6 +78,7 @@ Riêng bài đăng mạng xã hội mà người dùng xin emoji, hay bài cũ c
 | Tài liệu kỹ thuật, hướng dẫn, thông báo gửi khách | trung tính, ít xưng hô |
 | Báo cáo, kiến nghị, thư công việc | trang trọng, theo cách xưng hô của nơi nhận; gửi cả nhóm thì không xưng hô; báo qua Zalo, Slack thì theo dòng tin nhắn công việc |
 | Văn bản hành chính nhà nước | không xưng hô, chủ ngữ là cơ quan (`references/official-documents.md`) |
+| Tin trả lời khách, lời chatbot | gọi khách theo cách khách tự xưng, bên bán xưng em; có "dạ", "ạ", "nha" theo vùng của trang (`references/dialogue.md`) |
 | Bài đăng mạng xã hội, bài bán hàng | xưng như trang vẫn xưng (tên quán, "shop"), giọng người bán nói với khách quen (`references/marketing.md`) |
 
 Chi tiết từng loại ở `references/document-types.md`. Người dùng chỉ định giọng thì theo lời đó; viết theo giọng một người
@@ -105,7 +106,8 @@ Sửa cấu trúc câu và đoạn trước, thay từ sau; câu đã ổn thì 
 chắn, giọng tác giả; không thêm chi tiết; không đụng lời trích, code, output (riêng gạch dài trong lời trích thì đổi thành
 gạch nối). Người dùng chê một câu thì sửa câu đó và hỏi lý do trước khi áp cho cả bài. Bản cần sửa do agent viết thì đối
 chiếu với dữ kiện gốc: lời tả không có trong dữ kiện thì bỏ; tên riêng agent tự đặt mà dữ kiện gốc không có thì giữ và hỏi
-một câu (tên nào, ở đâu, giữ hay bỏ). Không áp skill cho văn bản quy phạm pháp luật, hợp đồng, biểu mẫu, thơ, lời thoại.
+một câu (tên nào, ở đâu, giữ hay bỏ). Không áp skill cho văn bản quy phạm pháp luật, hợp đồng, biểu mẫu, thơ, lời thoại
+trong truyện và kịch. Tin trả lời khách, kịch bản chăm sóc khách, system prompt cho chatbot thì theo `references/dialogue.md`.
 
 Những chỗ hay sai nhất khi sửa văn đều đụng tới dữ kiện. Vì thế, trước khi viết bản sửa thì đọc gốc một lượt và ghi
 ra ba thứ: các cặp câu nói khác nhau về cùng một việc (hai giờ, hai con số); mỗi câu đoán, cùng chữ chỉ mức đoán của nó;
@@ -238,6 +240,7 @@ dòng riêng ở cuối lời trả, như câu hỏi về bộ nhớ. Người d
 | `references/scoring.md` | chấm điểm một bài, tìm chỗ văn AI slop theo từng câu; nhờ agent khác chấm, sửa rồi chấm lại khi người dùng nhờ |
 | `references/diagrams-and-docs.md` | chữ trên sơ đồ, trang trình chiếu, tài liệu gửi khách, báo cáo trạng thái hệ thống |
 | `references/official-documents.md` | báo cáo, tờ trình, công văn, kế hoạch, biên bản của cơ quan nhà nước |
+| `references/dialogue.md` | tin trả lời khách, kịch bản chăm sóc khách, system prompt cho chatbot tiếng Việt: xưng hô theo khách, tình thái từ, khách phàn nàn |
 | `references/marketing.md` | bài đăng mạng xã hội, caption, bài bán hàng, bài khuyến mãi: chữ khen, chữ "nhất" theo Luật Quảng cáo, lời kêu gọi |
 | `references/bid-proposals.md` | hồ sơ dự thầu: quy trình, việc cấm; chi tiết từng bước ở `references/bid/` |
 | `references/docx-export.md` | xuất tệp Word |
