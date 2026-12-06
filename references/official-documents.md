@@ -151,6 +151,28 @@ Báo cáo, kế hoạch, đề án chia theo phần, mục, khoản, điểm:
   Để chỗ đánh dấu ngay trong văn bản, ví dụ "Kế hoạch số 08/KH-SB ngày ... của Sở B về [cần bổ sung: trích yếu]", rồi báo
   người dùng (mục "Dữ kiện thiếu hay lệch").
 
+## Dẫn chiếu văn bản pháp luật
+
+Số hiệu văn bản luật mà AI viết ra trông giống thật: đủ số, năm, ký hiệu "/NĐ-CP", kèm cả "Điều 12, khoản 3". Người đọc không
+có cách nào biết số ấy bịa, trừ khi tự tra, nên một số hiệu sai trong tờ trình, thông báo hay bài đăng là một lỗi được ký và
+gửi đi. Mục này áp cho mọi văn bản có dẫn luật, nghị định, thông tư, quyết định, không riêng văn bản hành chính: thông báo nội
+bộ về ngày nghỉ, bài đăng bán hàng nhắc Luật Quảng cáo, email trả lời khách về chính sách bảo hành.
+
+Số hiệu, ngày ban hành, trích yếu, số điều, số khoản chỉ lấy từ hai chỗ. Chỗ thứ nhất là tài liệu người dùng đưa (lời nhắn,
+tệp, văn bản cũ của cơ quan). Chỗ thứ hai là nguồn chính thức mà agent đã tự mở và đọc thấy nguyên văn: Cơ sở dữ liệu quốc gia
+về văn bản pháp luật (vbpl.vn), Công báo (congbao.chinhphu.vn), cổng thông tin của cơ quan ban hành. Trang tư nhân như
+thuvienphapluat.vn, luatvietnam.vn tiện để tìm, nhưng số liệu tìm ở đó thì mở lại trên vbpl.vn hay Công báo rồi mới dùng.
+Nhớ từ trước, hay thấy trong một bài báo, chưa phải là đã tra.
+
+Tra được văn bản thì xem thêm tình trạng hiệu lực của nó: văn bản đã hết hiệu lực, hay một điều đã bị văn bản sau sửa đổi,
+thì dẫn văn bản đang có hiệu lực, hoặc dẫn cả hai ("Điều 8 Luật Quảng cáo, được sửa đổi bởi Luật số 75/2025/QH15"). Số điều,
+số khoản chỉ ghi khi đã đọc thấy nguyên văn điều đó; chỉ biết tên văn bản thì dẫn tên văn bản, không thêm số điều cho chắc.
+
+Không tra được (không có công cụ tra web, trang không mở được, tìm không ra) thì để chỗ đánh dấu ngay trong văn bản, như
+"[cần xác nhận: số hiệu, ngày ban hành của nghị định về ...]", và nói trong lời trả là chưa tra được. Lời trả cũng ghi văn
+bản nào đã tra ở trang nào, để người dùng mở lại. Bản nháp của người khác có số hiệu mà người dùng không đưa thì cũng tra như
+thế; không tra được thì bỏ hay đánh dấu, không chép sang.
+
 ## Báo cáo
 
 Theo Nghị định 09/2019, báo cáo là văn bản "để thể hiện tình hình, kết quả thực hiện công việc nhằm giúp cho cơ quan,
