@@ -1,0 +1,1 @@
+dịch giúp mình hướng dẫn nâng cấp này sang tiếng Việt để gửi đội vận hành bên mình: evals/translation/inputs/upgrade-guide.md. lưu bản dịch ra evals/translation/runs/<tên lần chạy>/upgrade-guide.vi.md

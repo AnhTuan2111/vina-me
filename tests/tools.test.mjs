@@ -746,3 +746,19 @@ test('lint đếm cụm chăm sóc khách dịch sát tiếng Anh', () => {
   fs.writeFileSync(file, 'Cảm ơn bạn đã liên hệ với chúng tôi. Chúng tôi rất tiếc vì sự bất tiện này, vui lòng cung cấp mã đơn hàng để kiểm tra.\n');
   assert.match(node('lint.mjs', [file]).stdout, /sự bất tiện/);
 });
+
+test('check-translation báo mục danh sách, mã trong dòng, con số bị sót; bản dịch đủ thì thoát 0', () => {
+  const dir = tmp();
+  const src = path.join(dir, 'src.md');
+  fs.writeFileSync(src, '# Title\n\nRun `ls -la` then open https://x.example/a. It needs 1.5 GB and takes 10 minutes.\n\n1. Step one\n2. Step two\n');
+  const bad = path.join(dir, 'bad.md');
+  fs.writeFileSync(bad, '# Tiêu đề\n\nChạy `ls -l` rồi mở https://x.example/a. Cần 1,5 GB.\n\n1. Bước một\n');
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-translation.mjs'), src, bad], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /mục danh sách: bản gốc 2, bản dịch 1/);
+  assert.match(r.stdout, /`ls -la`/);
+  assert.match(r.stdout, /không có: 10 /);
+  const good = path.join(dir, 'good.md');
+  fs.writeFileSync(good, '# Tiêu đề\n\nChạy `ls -la` rồi mở https://x.example/a. Lệnh cần 1,5 GB và chạy mất 10 phút.\n\n1. Bước một\n2. Bước hai\n');
+  assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-translation.mjs'), src, good], { encoding: 'utf8' }).status, 0);
+});
