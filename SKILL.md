@@ -240,6 +240,7 @@ dòng riêng ở cuối lời trả, như câu hỏi về bộ nhớ. Người d
 | `references/scoring.md` | chấm điểm một bài, tìm chỗ văn AI slop theo từng câu; nhờ agent khác chấm, sửa rồi chấm lại khi người dùng nhờ |
 | `references/diagrams-and-docs.md` | chữ trên sơ đồ, trang trình chiếu, tài liệu gửi khách, báo cáo trạng thái hệ thống |
 | `references/official-documents.md` | báo cáo, tờ trình, công văn, kế hoạch, biên bản của cơ quan nhà nước |
+| `references/translation.md` | dịch tài liệu từ tiếng Anh: bảng thuật ngữ, giữ mức "phải", "nên", "có thể", viết lại câu dịch sát, đối chiếu bằng `scripts/check-translation.mjs` |
 | `references/dialogue.md` | tin trả lời khách, kịch bản chăm sóc khách, system prompt cho chatbot tiếng Việt: xưng hô theo khách, tình thái từ, khách phàn nàn |
 | `references/marketing.md` | bài đăng mạng xã hội, caption, bài bán hàng, bài khuyến mãi: chữ khen, chữ "nhất" theo Luật Quảng cáo, lời kêu gọi |
 | `references/bid-proposals.md` | hồ sơ dự thầu: quy trình, việc cấm; chi tiết từng bước ở `references/bid/` |
