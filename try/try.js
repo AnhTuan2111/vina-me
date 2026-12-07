@@ -69,21 +69,32 @@ async function lint(body, asOfficial) {
   return lines;
 }
 
+// Mỗi lượt lint mượn chung globalThis.process và console.log, nên hai lượt chạy chồng nhau sẽ giành nhau và để lại console
+// bị thay. Đang soát thì bỏ qua lần bấm mới.
+let busy = false;
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (busy) return;
   const body = text.value.trim();
   if (!body) {
     message('empty', 'Ô văn bản đang trống. Dán một đoạn văn rồi bấm Soát.');
     text.focus();
     return;
   }
+  busy = true;
   button.disabled = true;
   message('loading', 'Đang soát…');
   try {
-    render(await lint(body + '\n', official.checked));
+    const lines = await lint(body + '\n', official.checked);
+    // Lint dòng lệnh khuyên chạy lại với --nfc; trên trang thì đổi luôn chữ trong ô, rồi nói đã đổi.
+    const nfc = text.value.normalize('NFC');
+    render(nfc === text.value ? lines : lines.map((l) => l.replace(/chạy lại với --nfc để đổi cả tệp sang dựng sẵn/, 'trang đã đổi chữ trong ô sang dựng sẵn, bạn chép lại bản trong ô')));
+    text.value = nfc;
   } catch (e) {
     message('error', `Không chạy được lint (${e.message}). Tải lại trang rồi thử lần nữa.`);
   } finally {
+    busy = false;
     button.disabled = false;
   }
 });
