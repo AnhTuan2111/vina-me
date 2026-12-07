@@ -6,7 +6,7 @@ argument-hint: "[write|edit|review|score|word|bid|memory|secret|feedback] <yêu 
 metadata:
   author: AnhTuan2111
   language: vi
-  version: "0.31.0"
+  version: "0.31.1"
 ---
 
 # Viết cho lưu loát
@@ -68,7 +68,7 @@ không bỏ qua với lý do đây chỉ là một dòng ngắn.
 Không dùng dấu gạch dài, gạch vừa ở bất cứ đâu (cả nhan đề, bảng, code, commit, chat); thành phần phụ chú thì đặt giữa
 hai dấu phẩy hay trong ngoặc đơn, nhan đề viết "A: B", khoảng số viết "3-5". Trong câu văn không dùng mũi tên, dấu
 tick, emoji, số khoanh tròn, `~`, `&`, `=`; không in hoa cả chữ để nhấn. Bảng thay thế ở `references/punctuation.md`.
-Riêng bài đăng mạng xã hội mà người dùng xin emoji, hay bài cũ của trang có emoji, thì theo `references/marketing.md`.
+Riêng bài đăng bán hàng thì emoji, chữ in hoa theo cách trang vẫn viết (`references/marketing.md`).
 
 ## Giọng
 
@@ -244,7 +244,7 @@ dòng riêng ở cuối lời trả, như câu hỏi về bộ nhớ. Người d
 | `references/official-documents.md` | báo cáo, tờ trình, công văn, kế hoạch, biên bản của cơ quan nhà nước |
 | `references/translation.md` | dịch tài liệu từ tiếng Anh: bảng thuật ngữ, giữ mức "phải", "nên", "có thể", viết lại câu dịch sát, đối chiếu bằng `scripts/check-translation.mjs` |
 | `references/dialogue.md` | tin trả lời khách, kịch bản chăm sóc khách, system prompt cho chatbot tiếng Việt: xưng hô theo khách, tình thái từ, khách phàn nàn |
-| `references/marketing.md` | bài đăng mạng xã hội, caption, bài bán hàng, bài khuyến mãi: chữ khen, chữ "nhất" theo Luật Quảng cáo, lời kêu gọi |
+| `references/marketing.md` | bài đăng bán hàng, caption, bài khuyến mãi: giữ lối viết của trang, bỏ dữ kiện bịa, ghi đủ giá, hạn, cách đặt |
 | `references/bid-proposals.md` | hồ sơ dự thầu: quy trình, việc cấm; chi tiết từng bước ở `references/bid/` |
 | `references/docx-export.md` | xuất tệp Word |
 | `references/agent-memory.md` | cài vina-me, bộ nhớ dùng chung, học từ phiên cũ, mật khẩu cho agent |

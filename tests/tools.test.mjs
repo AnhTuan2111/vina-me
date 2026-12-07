@@ -727,17 +727,12 @@ test('bản rút gọn cho ChatGPT, Gemini vừa ô custom instructions', () => 
   assert.ok(read(path.join(dir, 'long.md')).trim().normalize('NFC').length <= 5000);
 });
 
-test('lint bắt chữ khen, lời giục của quảng cáo, câu mở "Bạn đã bao giờ"; chữ "nhất" chỉ ghi chú khi bài bán hàng', () => {
+test('bài bán hàng: lint để yên lối viết quen của người bán, kể cả câu mở "Bạn đã bao giờ" và "tự hào mang đến"', () => {
   const dir = tmp();
   const ad = path.join(dir, 'ad.md');
-  fs.writeFileSync(ad, 'Bạn đã bao giờ thèm một ổ bánh mì nóng? Siêu phẩm bánh mì hoa cúc đẳng cấp nhất quận 3 đã có mặt.\n\nGiá chỉ 45.000 đồng. Nhanh tay đặt hàng kẻo lỡ nhé!\n');
+  fs.writeFileSync(ad, 'Bạn đã bao giờ thèm một ổ bánh mì nóng? Bánh mì hoa cúc ngon nhất quận 3, tiệm tự hào mang đến từ 6h sáng.\n\nGiá chỉ 45.000 đồng. Nhanh tay inbox shop kẻo lỡ nhé!\n');
   const o = node('lint.mjs', [ad]).stdout;
-  assert.match(o, /- câu mở bằng "Bạn đã bao giờ"/);
-  assert.match(o, /- chữ khen, lời giục của quảng cáo: siêu phẩm, đẳng cấp, nhanh tay, kẻo lỡ/);
-  assert.match(o, /· bài bán hàng có đẳng cấp nhất/);
-  const tech = path.join(dir, 'tech.md');
-  fs.writeFileSync(tech, 'Máy chủ lớn nhất có 64 GB RAM. Đây là cách duy nhất để chạy lại job khi hàng đợi bị kẹt.\n');
-  assert.doesNotMatch(node('lint.mjs', [tech]).stdout, /Luật Quảng cáo/);
+  assert.doesNotMatch(o, /Bạn đã bao giờ|tự hào mang đến|nhanh tay|kẻo lỡ|ngon nhất|inbox/);
 });
 
 test('lint đếm cụm chăm sóc khách dịch sát tiếng Anh', () => {
@@ -798,7 +793,7 @@ test('try/try.js chạy được lint.mjs: lint chỉ import node:fs, đúng m�
   const src = read(path.join(ROOT, 'scripts', 'lint.mjs'));
   assert.deepEqual(src.match(/^import .*$/gm), ["import fs from 'node:fs';"]);
   const patched = src.replace(/^import fs from 'node:fs';$/m, 'const fs = globalThis.__vinaFs;');
-  const body = 'Siêu phẩm đẳng cấp đã có mặt, nhanh tay đặt hàng kẻo lỡ nhé.\n';
+  const body = 'Hãy thử bánh mới của tiệm.\n';
   globalThis.__vinaFs = { readFileSync: () => body, existsSync: () => true, writeFileSync() {} };
   const real = { process: globalThis.process, log: console.log };
   const out = [];
@@ -810,7 +805,7 @@ test('try/try.js chạy được lint.mjs: lint chỉ import node:fs, đúng m�
     globalThis.process = real.process;
     console.log = real.log;
   }
-  assert.match(out.join('\n'), /- chữ khen, lời giục của quảng cáo: siêu phẩm, đẳng cấp/);
+  assert.match(out.join('\n'), /- câu mở bằng "Hãy"/);
 });
 
 test('description của SKILL.md đặt trong ngoặc đơn YAML và không quá 1024 ký tự, để trình đọc YAML chặt (npx skills) đọc được', () => {
