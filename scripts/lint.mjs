@@ -26,6 +26,8 @@ const RARE_PHRASES = [
   'ngòi bút', 'khắc hoạ thành công', 'khắc họa thành công', 'xây dựng thành công', 'giá trị nhân đạo', 'giá trị hiện thực',
   'ấn tượng sâu đậm', 'không khỏi xúc động', 'không thể thiếu', 'có thể khẳng định', 'bản hoà ca', 'bản hòa ca',
   'nốt trầm', 'gam màu', 'qua đó, ta thấy', 'văn học là nhân học',
+  // lời chăm sóc khách dịch sát tiếng Anh (references/dialogue.md)
+  'sự bất tiện', 'đã liên hệ với chúng tôi', 'rất vui được hỗ trợ', 'vui lòng cung cấp',
 ];
 // Chữ nhấn thừa (machine-tells.md, bảng D): bỏ khi câu không mất nghĩa. "đúng" chỉ bắt khi đứng trước chữ chỉ lượng, chỗ,
 // thời điểm, vì "đúng" nghĩa là không sai thì vẫn giữ.

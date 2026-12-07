@@ -739,3 +739,10 @@ test('lint bắt chữ khen, lời giục của quảng cáo, câu mở "Bạn �
   fs.writeFileSync(tech, 'Máy chủ lớn nhất có 64 GB RAM. Đây là cách duy nhất để chạy lại job khi hàng đợi bị kẹt.\n');
   assert.doesNotMatch(node('lint.mjs', [tech]).stdout, /Luật Quảng cáo/);
 });
+
+test('lint đếm cụm chăm sóc khách dịch sát tiếng Anh', () => {
+  const dir = tmp();
+  const file = path.join(dir, 'reply.md');
+  fs.writeFileSync(file, 'Cảm ơn bạn đã liên hệ với chúng tôi. Chúng tôi rất tiếc vì sự bất tiện này, vui lòng cung cấp mã đơn hàng để kiểm tra.\n');
+  assert.match(node('lint.mjs', [file]).stdout, /sự bất tiện/);
+});

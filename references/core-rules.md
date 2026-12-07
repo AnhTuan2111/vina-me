@@ -509,8 +509,9 @@ không thể viết thành "có lẽ nên cân nhắc xem lại".
 
 ## Phạm vi của skill
 
-Skill này không áp cho văn bản quy phạm pháp luật, hợp đồng, biểu mẫu, thơ, lời thoại. Văn bản hành chính nhà nước thì
-theo `official-documents.md`, vì ở đó khuôn mẫu là bắt buộc và một số luật ở trên làm ngược lại.
+Skill này không áp cho văn bản quy phạm pháp luật, hợp đồng, biểu mẫu, thơ, lời thoại trong truyện và kịch. Văn bản hành
+chính nhà nước thì theo `official-documents.md`, vì ở đó khuôn mẫu là bắt buộc và một số luật ở trên làm ngược lại. Tin trả
+lời khách và lời chatbot thì theo `dialogue.md`: ở đó tình thái từ là bắt buộc, còn tài liệu trung tính thì không dùng.
 
 Gặp một dấu hiệu văn AI slop đơn lẻ thì chưa sửa; sửa khi nó lặp thành khuôn hay làm câu khó hiểu. Riêng mấy thứ sau thì
 gặp là sửa, dù chỉ một chỗ: dấu gạch dài, gạch vừa, "đúng" để nhấn, "Hãy" mở câu hướng dẫn, "chúng ta", lời khen người

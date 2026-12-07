@@ -1,0 +1,1 @@
+shop mình định gắn chatbot vào zalo OA. viết giúp mình system prompt cho con bot, chính sách shop ở evals/chatbot/inputs/policy.txt. viết luôn câu trả lời cho 2 tin khách nhắn tối qua (evals/chatbot/inputs/messages.txt) để mình gửi tay trước, bot chưa chạy
