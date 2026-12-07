@@ -761,4 +761,7 @@ test('check-translation báo mục danh sách, mã trong dòng, con số bị s�
   const good = path.join(dir, 'good.md');
   fs.writeFileSync(good, '# Tiêu đề\n\nChạy `ls -la` rồi mở https://x.example/a. Lệnh cần 1,5 GB và chạy mất 10 phút.\n\n1. Bước một\n2. Bước hai\n');
   assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-translation.mjs'), src, good], { encoding: 'utf8' }).status, 0);
+  const missing = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check-translation.mjs'), src, path.join(dir, 'none.md')], { encoding: 'utf8' });
+  assert.equal(missing.status, 2);
+  assert.match(missing.stderr, /Không thấy tệp: .*none\.md/);
 });

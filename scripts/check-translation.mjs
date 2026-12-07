@@ -7,9 +7,14 @@
 import fs from 'node:fs';
 
 const [srcFile, dstFile] = process.argv.slice(2);
-if (!srcFile || !dstFile || !fs.existsSync(srcFile) || !fs.existsSync(dstFile)) {
+if (!srcFile || !dstFile) {
   console.log('Dùng: node check-translation.mjs <bản gốc> <bản dịch>');
-  process.exit(srcFile && dstFile ? 2 : 0);
+  process.exit(0);
+}
+const absent = [srcFile, dstFile].filter((f) => !fs.existsSync(f));
+if (absent.length) {
+  console.error(`Không thấy tệp: ${absent.join(', ')}`);
+  process.exit(2);
 }
 
 function parse(text) {
