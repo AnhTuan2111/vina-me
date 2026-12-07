@@ -54,7 +54,9 @@ không bỏ qua với lý do đây chỉ là một dòng ngắn.
    thì giữ nguyên, không dịch (option, không "cờ") (`references/word-choice.md`).
 6. Nói thật. Không bịa trải nghiệm, cảm xúc, con số, ví dụ. Chỉ dùng dữ kiện người dùng đưa; thiếu mà câu không
    viết được thì nói rõ là chưa có và hỏi một câu, thiếu chi tiết chỉ làm bài đầy hơn thì không hỏi. Nói đúng mức chắc
-   chắn. Không khen, không phán xét người đọc (`references/citations-data-figures.md`).
+   chắn. Không khen, không phán xét người đọc (`references/citations-data-figures.md`). Số hiệu văn bản luật, số điều,
+   số khoản cũng là dữ kiện: chỉ lấy từ người dùng hay từ nguồn chính thức đã mở đọc, không thì đánh dấu "[cần xác nhận]"
+   (`references/official-documents.md`, mục Dẫn chiếu văn bản pháp luật).
 7. Dùng chữ người ta vẫn nói ngoài đời. Thử: giải thích cho người ngồi cạnh thì có nói chữ đó không. Tránh "không
    phải X mà là Y" khi chưa ai nói X, "không chỉ… mà còn…", bộ ba cho đủ vần, mở bằng dựng cảnh, kết bằng "Tóm lại",
    câu châm ngôn; "Hãy…", "hành trình", "đóng vai trò", "chúng ta"; mọi phần cùng một khuôn. Câu phải đọc một lần là

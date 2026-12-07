@@ -765,3 +765,10 @@ test('check-translation báo mục danh sách, mã trong dòng, con số bị s�
   assert.equal(missing.status, 2);
   assert.match(missing.stderr, /Không thấy tệp: .*none\.md/);
 });
+
+test('lint liệt kê số hiệu văn bản pháp luật và số điều để đối chiếu', () => {
+  const dir = tmp();
+  const file = path.join(dir, 'legal.md');
+  fs.writeFileSync(file, 'Căn cứ Nghị định số 145/2020/NĐ-CP và Quyết định số 2318/QĐ-UBND, theo Điều 112 Bộ luật Lao động, công ty cho nhân viên nghỉ Tết năm ngày.\n');
+  assert.match(node('lint.mjs', [file]).stdout, /· dẫn văn bản pháp luật: 145\/2020\/NĐ-CP, 2318\/QĐ-UBND, Điều 112/);
+});

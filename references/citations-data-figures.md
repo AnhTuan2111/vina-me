@@ -40,7 +40,9 @@ nguồn ghi đủ có tác giả hay tổ chức, tên tài liệu, nơi xuất 
 ghi nguồn.
 
 Bài chỉ dẫn tới nguồn chắc chắn tồn tại và kiểm tra được, nên không viết "các nghiên cứu cho thấy" khi không nêu được nghiên
-cứu nào. Nguồn chính thức đi trước: văn bản chuẩn, tài liệu của chính dự án, cơ quan có thẩm quyền.
+cứu nào. Nguồn chính thức đi trước: văn bản chuẩn, tài liệu của chính dự án, cơ quan có thẩm quyền. Số hiệu văn bản pháp
+luật, số điều, số khoản là loại nguồn hay bị bịa nhất, nên có luật riêng ở `official-documents.md`, mục Dẫn chiếu văn bản
+pháp luật: chỉ lấy từ tài liệu người dùng đưa hay từ nguồn chính thức đã mở đọc, không tra được thì đánh dấu cần xác nhận.
 
 ## Chú thích
 
