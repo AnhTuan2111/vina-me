@@ -726,3 +726,16 @@ test('bản rút gọn cho ChatGPT, Gemini vừa ô custom instructions', () => 
   assert.ok(read(path.join(dir, 'short.md')).trim().normalize('NFC').length <= 1500);
   assert.ok(read(path.join(dir, 'long.md')).trim().normalize('NFC').length <= 5000);
 });
+
+test('lint bắt chữ khen, lời giục của quảng cáo, câu mở "Bạn đã bao giờ"; chữ "nhất" chỉ ghi chú khi bài bán hàng', () => {
+  const dir = tmp();
+  const ad = path.join(dir, 'ad.md');
+  fs.writeFileSync(ad, 'Bạn đã bao giờ thèm một ổ bánh mì nóng? Siêu phẩm bánh mì hoa cúc đẳng cấp nhất quận 3 đã có mặt.\n\nGiá chỉ 45.000 đồng. Nhanh tay đặt hàng kẻo lỡ nhé!\n');
+  const o = node('lint.mjs', [ad]).stdout;
+  assert.match(o, /- câu mở bằng "Bạn đã bao giờ"/);
+  assert.match(o, /- chữ khen, lời giục của quảng cáo: siêu phẩm, đẳng cấp, nhanh tay, kẻo lỡ/);
+  assert.match(o, /· bài bán hàng có đẳng cấp nhất/);
+  const tech = path.join(dir, 'tech.md');
+  fs.writeFileSync(tech, 'Máy chủ lớn nhất có 64 GB RAM. Đây là cách duy nhất để chạy lại job khi hàng đợi bị kẹt.\n');
+  assert.doesNotMatch(node('lint.mjs', [tech]).stdout, /Luật Quảng cáo/);
+});

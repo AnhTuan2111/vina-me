@@ -1,0 +1,1 @@
+bài này chatgpt viết cho fanpage Bếp Nhà Mây (evals/social-post/inputs/draft.txt), đọc phát biết AI, khách vào cmt chê luôn. viết lại giúp mình, thông tin thật ở evals/social-post/inputs/notes.txt, còn evals/social-post/inputs/old-post.txt là bài cũ của page để xem page hay viết kiểu gì. ngắn thôi, đăng fb

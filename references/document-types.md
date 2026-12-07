@@ -233,8 +233,9 @@ hình thì đừng quay lại thư.
 
 ## Thông báo gửi khách, bài đăng công khai
 
-Thông báo phát hành, thông báo bảo trì, thư xin lỗi hay bài đăng mạng xã hội gửi khách giữ giọng trung tính và không có đề
-mục. Bài đọc trên điện thoại thì khoảng 150 tới 300 tiếng, đoạn ngắn.
+Thông báo phát hành, thông báo bảo trì, thư xin lỗi gửi khách giữ giọng trung tính và không có đề mục. Bài đọc trên điện
+thoại thì khoảng 150 tới 300 tiếng, đoạn ngắn. Bài đăng để bán hàng, caption, bài khuyến mãi thì theo `marketing.md`, vì
+chúng có luật riêng về chữ khen, chữ "nhất" và lời kêu gọi.
 
 Nhan đề có tên hệ thống hay đơn vị gửi, để những chữ gọi tắt về sau ("Trung tâm", "hệ thống") có chỗ dựa. Câu đầu nói điều
 khách nhận được: bản nào dùng được từ khi nào ("Từ sáng [ngày], [hệ thống] dùng phiên bản [số]"), hay việc gì đã xảy ra

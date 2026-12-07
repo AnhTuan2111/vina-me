@@ -32,7 +32,17 @@ const RARE_PHRASES = [
 const EMPHASIS = /(?<![\p{L}])(thật sự|bằng đúng|chính là|hoàn toàn|đúng (?:các|những|hai|ba|bốn|năm|lúc|thời điểm|chỗ|dòng|chữ|điều|như|tên))(?![\p{L}])/giu;
 // Lỗi chính tả hay gặp (common-errors.md, Lỗi dùng từ).
 const TYPOS = ['thiếu xót', 'sáng lạng', 'xán lạng', 'đọc giả', 'chuẩn đoán'];
-const SENTENCE_OPENERS = ['Hãy ', 'Tóm lại', 'Nhìn chung', 'Có thể nói', 'Không thể phủ nhận', 'Thiết nghĩ'];
+const SENTENCE_OPENERS = ['Hãy ', 'Tóm lại', 'Nhìn chung', 'Có thể nói', 'Không thể phủ nhận', 'Thiết nghĩ', 'Bạn đã bao giờ'];
+// Chữ khen và lời giục của bài quảng cáo (references/marketing.md): khen thay cho chi tiết, giục thay cho hạn thật.
+const HYPE = [
+  'siêu phẩm', 'đẳng cấp', 'đỉnh cao', 'bùng nổ', 'không thể bỏ lỡ', 'đừng bỏ lỡ', 'giá sốc', 'vượt trội', 'tuyệt hảo',
+  'chất lượng hàng đầu', 'nhanh tay', 'chần chừ', 'kẻo lỡ', 'ủng hộ shop', 'ủng hộ kênh', 'hy vọng bài viết', 'số lượng có hạn',
+  'có một không hai', 'đột phá', 'trải nghiệm tuyệt vời',
+];
+// Luật Quảng cáo cấm "nhất", "duy nhất", "tốt nhất", "số một" khi không có tài liệu chứng minh (references/marketing.md).
+// Văn kỹ thuật cũng dùng "lớn nhất", "duy nhất", nên chỉ ghi chú khi bài có dấu hiệu bán hàng.
+const SUPERLATIVE = /(?<![\p{L}])(duy nhất|(?:tốt|rẻ|ngon|đẹp|xịn|chuẩn|hot|uy tín|chất lượng|bán chạy|đẳng cấp|nổi tiếng) nhất|số một|số 1|hàng đầu)(?![\p{L}\d])/giu;
+const SELLING = /(?<![\p{L}])(giảm giá|khuyến mãi|ưu đãi|đặt hàng|đặt bánh|inbox|nhắn trang|hotline|freeship|mua ngay|giá chỉ|\d+(?:[.,]\d{3})+ ?(?:đ|đồng|vnđ))(?![\p{L}])/iu;
 // Khuôn mở bài của văn mẫu nhà trường. "Trong thời đại…" mở bài gần như luôn là khuôn, dù vế sau là gì
 // ("Trong thời đại dữ liệu là tài sản…"), nên không đòi chữ "hiện nay" theo sau như ba khuôn còn lại.
 const SCHOOL_OPENING = /^(Trong thời đại\s|Trong (xã hội|cuộc sống|bối cảnh|thế giới)[^.]{0,60}(hiện đại|hiện nay|ngày nay|công nghệ|chuyển đổi số|số hoá|số hóa|toàn cầu hoá|toàn cầu hóa|4\.0)|Ngày nay,|Từ xưa đến nay|Cuộc sống (là|luôn))/i;
@@ -274,6 +284,15 @@ function lint(file, forceOfficial) {
   if (slopWord) report.push(`"văn máy" ${slopWord} lần: ngoài đời không ai nói thế, viết "văn AI slop"`);
   const wrapUps = (prose.match(/(^|\n)\s*(Nhớ gọn|Nói ngắn gọn|Nói tóm lại|Tóm gọn lại|Chốt lại)[:,]/g) || []).length;
   if (wrapUps) report.push(`câu chốt kiểu "Nhớ gọn:": ${wrapUps} lần (hết ý thì dừng)`);
+  const hype = HYPE.map((h) => [h, lower.split(h).length - 1]).filter(([, n]) => n);
+  if (hype.length) {
+    const n = hype.reduce((a, [, k]) => a + k, 0);
+    (n >= 2 ? report : notes).push(`chữ khen, lời giục của quảng cáo: ${hype.map(([h, k]) => (k > 1 ? `${h} (${k})` : h)).join(', ')}; đổi thành chi tiết hay hạn thật (marketing.md)`);
+  }
+  if (hype.length || SELLING.test(prose)) {
+    const sup = [...new Set([...prose.matchAll(SUPERLATIVE)].map((m) => m[1].toLowerCase()))];
+    if (sup.length) notes.push(`bài bán hàng có ${sup.join(', ')}: Luật Quảng cáo đòi tài liệu chứng minh; người dùng không đưa thì bỏ (marketing.md, mục Chữ "nhất")`);
+  }
 
   // 3. số đo câu và đoạn
   // Khối thường là đoạn văn. Khối danh sách thì mỗi mục là một đơn vị riêng: mục dài (như mục của một báo cáo soát) vẫn được

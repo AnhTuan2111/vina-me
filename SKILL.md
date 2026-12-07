@@ -66,6 +66,7 @@ không bỏ qua với lý do đây chỉ là một dòng ngắn.
 Không dùng dấu gạch dài, gạch vừa ở bất cứ đâu (cả nhan đề, bảng, code, commit, chat); thành phần phụ chú thì đặt giữa
 hai dấu phẩy hay trong ngoặc đơn, nhan đề viết "A: B", khoảng số viết "3-5". Trong câu văn không dùng mũi tên, dấu
 tick, emoji, số khoanh tròn, `~`, `&`, `=`; không in hoa cả chữ để nhấn. Bảng thay thế ở `references/punctuation.md`.
+Riêng bài đăng mạng xã hội mà người dùng xin emoji, hay bài cũ của trang có emoji, thì theo `references/marketing.md`.
 
 ## Giọng
 
@@ -77,6 +78,7 @@ tick, emoji, số khoanh tròn, `~`, `&`, `=`; không in hoa cả chữ để nh
 | Tài liệu kỹ thuật, hướng dẫn, thông báo gửi khách | trung tính, ít xưng hô |
 | Báo cáo, kiến nghị, thư công việc | trang trọng, theo cách xưng hô của nơi nhận; gửi cả nhóm thì không xưng hô; báo qua Zalo, Slack thì theo dòng tin nhắn công việc |
 | Văn bản hành chính nhà nước | không xưng hô, chủ ngữ là cơ quan (`references/official-documents.md`) |
+| Bài đăng mạng xã hội, bài bán hàng | xưng như trang vẫn xưng (tên quán, "shop"), giọng người bán nói với khách quen (`references/marketing.md`) |
 
 Chi tiết từng loại ở `references/document-types.md`. Người dùng chỉ định giọng thì theo lời đó; viết theo giọng một người
 cụ thể thì tra `references/voice.md`.
@@ -236,6 +238,7 @@ dòng riêng ở cuối lời trả, như câu hỏi về bộ nhớ. Người d
 | `references/scoring.md` | chấm điểm một bài, tìm chỗ văn AI slop theo từng câu; nhờ agent khác chấm, sửa rồi chấm lại khi người dùng nhờ |
 | `references/diagrams-and-docs.md` | chữ trên sơ đồ, trang trình chiếu, tài liệu gửi khách, báo cáo trạng thái hệ thống |
 | `references/official-documents.md` | báo cáo, tờ trình, công văn, kế hoạch, biên bản của cơ quan nhà nước |
+| `references/marketing.md` | bài đăng mạng xã hội, caption, bài bán hàng, bài khuyến mãi: chữ khen, chữ "nhất" theo Luật Quảng cáo, lời kêu gọi |
 | `references/bid-proposals.md` | hồ sơ dự thầu: quy trình, việc cấm; chi tiết từng bước ở `references/bid/` |
 | `references/docx-export.md` | xuất tệp Word |
 | `references/agent-memory.md` | cài vina-me, bộ nhớ dùng chung, học từ phiên cũ, mật khẩu cho agent |
