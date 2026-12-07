@@ -3,6 +3,28 @@
 Mỗi bản phát hành có một tag `vX.Y.Z` và một mục ở đây. Máy đã cài bằng `scripts/setup.mjs` tự cập nhật lên tag mới nhất;
 dòng đầu của mục là dòng được in ra khi cập nhật.
 
+## 0.31.0 (07/12/2026)
+
+- Tệp mới `references/marketing.md` cho bài đăng mạng xã hội, caption, bài bán hàng: dòng đầu là một chi tiết của sản phẩm,
+  chữ khen đổi thành chi tiết, lời kêu gọi cuối nói đặt cách nào và trước khi nào. Chữ "nhất", "duy nhất", "số một" chỉ dùng
+  khi người dùng có tài liệu chứng minh, theo Luật Quảng cáo. `lint.mjs` đếm chữ khen, lời giục của quảng cáo, câu mở "Bạn đã
+  bao giờ", và ghi chú chữ "nhất" khi bài có dấu hiệu bán hàng.
+- Tệp mới `references/dialogue.md` cho tin trả lời khách, kịch bản chăm sóc khách, system prompt của chatbot. Tin trả lời gọi
+  khách theo cách khách tự xưng, có "dạ", "ạ", "nha" theo vùng của trang. Khách phàn nàn thì bot nhận lỗi cụ thể, không hứa
+  ngoài chính sách, gặp câu không biết thì chuyển người. Skill giờ chỉ bỏ qua lời thoại trong truyện và kịch.
+- Tệp mới `references/translation.md` cho dịch tài liệu từ tiếng Anh: bảng thuật ngữ, bảng giữ mức "phải", "nên", "có thể"
+  theo "must", "should", "may", bảng viết lại câu dịch sát. Script mới `scripts/check-translation.mjs` so bản dịch với bản gốc
+  và báo đề mục, mục danh sách, khối code, đường dẫn, con số bị sót.
+- `official-documents.md` có mục mới Dẫn chiếu văn bản pháp luật, áp cho mọi văn bản: số hiệu, số điều chỉ lấy từ người dùng
+  hay từ nguồn chính thức đã mở đọc, không tra được thì đánh dấu "[cần xác nhận]". Điều 6 của `SKILL.md` nhắc luật này.
+  `lint.mjs` liệt kê mọi số hiệu văn bản và số điều trong bài để người viết đối chiếu.
+- `lint.mjs` bắt chữ gõ theo Unicode tổ hợp, thứ trông như chữ thường mà Ctrl+F không tìm ra; `--nfc` đổi cả tệp sang dựng sẵn.
+- Claude Code cài được vina-me thành plugin: gõ `/plugin marketplace add AnhTuan2111/vina-me`, rồi `/plugin install
+  vina-me@vina-me`. Cursor, Codex, Gemini CLI cài bằng `npx skills add AnhTuan2111/vina-me`. Trước bản này lệnh đó báo lỗi ở
+  dấu hai chấm trong dòng `description` rồi bỏ qua cả skill, nên dòng ấy giờ đặt trong ngoặc đơn của YAML.
+- Trang `try/` chạy `lint.mjs` ngay trên trình duyệt: dán văn, bấm Soát, văn bản không gửi đi đâu.
+- Bốn đề thử mới trong `evals/`: social-post, chatbot, translation, legal-citation.
+
 ## 0.30.0 (05/12/2026)
 
 - Mỗi bản phát hành có sẵn tệp `vina-me.zip` để tải lên Claude trên web, ứng dụng desktop mà không phải đổi tên thư mục rồi

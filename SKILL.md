@@ -1,12 +1,12 @@
 ---
 name: vina-me
-description: Viết và sửa văn tiếng Việt cho lưu loát, dễ hiểu, không thành văn AI slop, và dựng phần kỹ thuật của hồ sơ dự thầu (E-HSDT). Dùng mỗi khi viết hay sửa tiếng Việt, kể cả khi người dùng không nhắc tới giọng văn: mọi câu trả lời trong chat dù chỉ vài câu, bài giảng, tài liệu, README, báo cáo, văn bản hành chính theo Nghị định 30/2020, email, tin nhắn công việc, chữ trên sơ đồ, tệp Word. Dùng ngay khi người dùng chê văn "đọc là biết AI viết", "máy móc", "rời rạc", "văn mẫu", "AI slop", hoặc nhờ humanize, viết theo giọng một người. Dùng cho đấu thầu khi người dùng đưa hồ sơ mời thầu (E-HSMT, HSMT, thư mục gói thầu) hay nhờ làm thầu, làm hồ sơ dự thầu, bảng đáp ứng yêu cầu kỹ thuật, thuyết minh đề xuất kỹ thuật, tài liệu hãng tô vàng kèm bản dịch; không dùng để soạn hồ sơ mời thầu cho bên mời thầu. Kèm script cài skill, bộ nhớ dùng chung cho Claude Code và Codex, học từ phiên cũ, giữ mật khẩu cho agent.
+description: 'Viết và sửa văn tiếng Việt cho lưu loát, dễ hiểu, không thành văn AI slop, và dựng phần kỹ thuật của hồ sơ dự thầu (E-HSDT). Dùng mỗi khi viết hay sửa tiếng Việt, kể cả khi người dùng không nhắc tới giọng văn: mọi câu trả lời trong chat dù chỉ vài câu, bài giảng, tài liệu, README, báo cáo, văn bản hành chính theo Nghị định 30/2020, email, tin nhắn công việc, bài đăng bán hàng, tin trả lời khách, lời chatbot, bản dịch từ tiếng Anh, chữ trên sơ đồ, tệp Word. Dùng ngay khi người dùng chê văn "đọc là biết AI viết", "máy móc", "rời rạc", "văn mẫu", "AI slop", hoặc nhờ humanize, viết theo giọng một người. Dùng cho đấu thầu khi người dùng đưa hồ sơ mời thầu (E-HSMT, HSMT, thư mục gói thầu) hay nhờ làm thầu, làm hồ sơ dự thầu, bảng đáp ứng yêu cầu kỹ thuật, thuyết minh đề xuất kỹ thuật, tài liệu hãng tô vàng kèm bản dịch; không dùng để soạn hồ sơ mời thầu cho bên mời thầu. Kèm script cài skill, bộ nhớ dùng chung cho Claude Code và Codex, học từ phiên cũ, giữ mật khẩu cho agent.'
 license: MIT
 argument-hint: "[write|edit|review|score|word|bid|memory|secret|feedback] <yêu cầu, tệp hay thư mục>"
 metadata:
   author: AnhTuan2111
   language: vi
-  version: "0.30.0"
+  version: "0.31.0"
 ---
 
 # Viết cho lưu loát

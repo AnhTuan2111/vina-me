@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soát văn tiếng Việt: vina-me</title>
+  <meta name="description" content="Dán đoạn văn tiếng Việt, bấm Soát để xem chỗ văn AI slop mà lint của vina-me đếm được.">
+  <link rel="stylesheet" href="try.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="https://github.com/AnhTuan2111/vina-me">vina-me</a>
+    <a class="bar-link" href="https://github.com/AnhTuan2111/vina-me#cài">Cài skill</a>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Soát văn tiếng Việt</h1>
+      <p>Dán đoạn văn, bấm Soát, xem những chỗ máy đếm được.</p>
+    </div>
+
+    <form class="desk" id="form">
+      <div class="pane">
+        <label class="label" for="text">Văn bản</label>
+        <textarea id="text" name="text" spellcheck="false" placeholder="Dán đoạn văn cần soát vào đây"></textarea>
+        <div class="actions">
+          <label class="check">
+            <input type="checkbox" id="official" name="official">
+            <span>Văn bản hành chính</span>
+          </label>
+          <button class="primary" type="submit" id="run">Soát</button>
+        </div>
+      </div>
+
+      <section class="pane" aria-labelledby="result-head">
+        <h2 class="label" id="result-head">Kết quả</h2>
+        <div class="result" id="result" aria-live="polite" data-state="empty">
+          <p class="state">Chưa có kết quả. Dán một đoạn văn rồi bấm Soát.</p>
+        </div>
+      </section>
+    </form>
+
+    <noscript><p class="state">Trang cần JavaScript để chạy lint.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <p>Lint chạy ngay trên trình duyệt này, văn bản không gửi đi đâu. Máy chỉ bắt dấu hiệu bề mặt; câu rời hay câu bịa vẫn phải tự đọc.</p>
+  </footer>
+
+  <script type="module" src="try.js"></script>
+</body>
+</html>

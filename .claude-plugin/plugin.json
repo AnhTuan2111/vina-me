@@ -1,0 +1,8 @@
+{
+  "name": "vina-me",
+  "description": "Viết và sửa văn tiếng Việt cho lưu loát, không thành văn AI slop; dựng phần kỹ thuật hồ sơ dự thầu.",
+  "version": "0.31.0",
+  "author": { "name": "AnhTuan2111" },
+  "repository": "https://github.com/AnhTuan2111/vina-me",
+  "license": "MIT"
+}
