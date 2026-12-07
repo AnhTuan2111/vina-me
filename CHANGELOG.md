@@ -3,7 +3,7 @@
 Mỗi bản phát hành có một tag `vX.Y.Z` và một mục ở đây. Máy đã cài bằng `scripts/setup.mjs` tự cập nhật lên tag mới nhất;
 dòng đầu của mục là dòng được in ra khi cập nhật.
 
-## 0.31.0 (06/12/2026)
+## 0.31.0 (07/12/2026)
 
 - Tệp mới `references/marketing.md` cho bài đăng mạng xã hội, caption, bài bán hàng: dòng đầu là một chi tiết của sản phẩm,
   chữ khen đổi thành chi tiết, lời kêu gọi cuối nói đặt cách nào và trước khi nào. Chữ "nhất", "duy nhất", "số một" chỉ dùng
