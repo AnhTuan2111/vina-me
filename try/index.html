@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Soát văn tiếng Việt: vina-me</title>
-  <meta name="description" content="Dán đoạn văn tiếng Việt, bấm Soát để xem chỗ văn AI slop mà lint của vina-me đếm được.">
+  <title>Soát văn tiếng Việt</title>
+  <meta name="description" content="Dán đoạn văn tiếng Việt, bấm Soát để thấy những chữ, những câu nghe như AI viết.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="try.css">
 </head>
 <body>
@@ -14,38 +17,32 @@
   </header>
 
   <main class="shell">
-    <div class="intro">
-      <h1>Soát văn tiếng Việt</h1>
-      <p>Dán đoạn văn, bấm Soát, xem những chỗ máy đếm được.</p>
-    </div>
+    <h1>Soát văn tiếng Việt</h1>
 
     <form class="desk" id="form">
-      <div class="pane">
-        <label class="label" for="text">Văn bản</label>
-        <textarea id="text" name="text" spellcheck="false" placeholder="Dán đoạn văn cần soát vào đây"></textarea>
-        <div class="actions">
+      <section class="editor">
+        <label class="sr-only" for="text">Văn bản</label>
+        <textarea id="text" name="text" spellcheck="false" placeholder="Dán đoạn văn vào đây"></textarea>
+        <div class="marked" id="marked" tabindex="0" aria-label="Văn bản đã soát" hidden></div>
+        <div class="editor-bar">
           <label class="check">
             <input type="checkbox" id="official" name="official">
             <span>Văn bản hành chính</span>
           </label>
+          <button class="ghost" type="button" id="edit" hidden>Sửa tiếp</button>
           <button class="primary" type="submit" id="run">Soát</button>
         </div>
-      </div>
+      </section>
 
-      <section class="pane" aria-labelledby="result-head">
-        <h2 class="label" id="result-head">Kết quả</h2>
-        <div class="result" id="result" aria-live="polite" data-state="empty">
-          <p class="state">Chưa có kết quả. Dán một đoạn văn rồi bấm Soát.</p>
-        </div>
+      <section class="findings" id="result" aria-live="polite" aria-label="Kết quả" data-state="empty">
+        <p class="state">Bấm Soát để xem những chỗ nên sửa.</p>
       </section>
     </form>
 
-    <noscript><p class="state">Trang cần JavaScript để chạy lint.</p></noscript>
+    <noscript><p class="state">Trang cần JavaScript để soát.</p></noscript>
   </main>
 
-  <footer class="foot">
-    <p>Lint chạy ngay trên trình duyệt này, văn bản không gửi đi đâu. Máy chỉ bắt dấu hiệu bề mặt; câu rời hay câu bịa vẫn phải tự đọc.</p>
-  </footer>
+  <footer class="foot">Văn bản chỉ nằm trên trình duyệt của bạn, không gửi đi đâu.</footer>
 
   <script type="module" src="try.js"></script>
 </body>
