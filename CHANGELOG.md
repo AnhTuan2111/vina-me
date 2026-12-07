@@ -3,6 +3,15 @@
 Mỗi bản phát hành có một tag `vX.Y.Z` và một mục ở đây. Máy đã cài bằng `scripts/setup.mjs` tự cập nhật lên tag mới nhất;
 dòng đầu của mục là dòng được in ra khi cập nhật.
 
+## 0.31.1 (07/12/2026)
+
+- `references/marketing.md` viết lại cho ngắn: lối viết quen của người bán như "nhanh tay kẻo lỡ", "inbox shop", "ngon nhất
+  quận", "Bạn đã bao giờ…", "tự hào mang đến", chữ in hoa, emoji thì giữ theo cách trang vẫn viết. Tệp chỉ còn dặn hai thứ:
+  không bịa số khách, lời khen, giá gốc; bài ghi đủ món, giá, hạn, cách đặt. `lint.mjs` thôi đếm chữ khen, lời giục, chữ
+  "nhất" và câu mở "Bạn đã bao giờ" mà bản 0.31.0 đã thêm.
+- Trang `try/` làm lại: bài đã soát hiện ngay trong ô với chữ bị bắt được tô màu, mỗi chỗ nên sửa là một mục có tên và một câu
+  giải thích cho người viết, bấm mục nào thì chữ của mục đó sáng lên. Trang không in nguyên báo cáo của `lint.mjs` nữa.
+
 ## 0.31.0 (07/12/2026)
 
 - Tệp mới `references/marketing.md` cho bài đăng mạng xã hội, caption, bài bán hàng: dòng đầu là một chi tiết của sản phẩm,
