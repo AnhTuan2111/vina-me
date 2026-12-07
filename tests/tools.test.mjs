@@ -772,3 +772,14 @@ test('lint liệt kê số hiệu văn bản pháp luật và số điều để
   fs.writeFileSync(file, 'Căn cứ Nghị định số 145/2020/NĐ-CP và Quyết định số 2318/QĐ-UBND, theo Điều 112 Bộ luật Lao động, công ty cho nhân viên nghỉ Tết năm ngày.\n');
   assert.match(node('lint.mjs', [file]).stdout, /· dẫn văn bản pháp luật: 145\/2020\/NĐ-CP, 2318\/QĐ-UBND, Điều 112/);
 });
+
+test('lint bắt chữ gõ theo Unicode tổ hợp; --nfc đổi tệp sang dựng sẵn', () => {
+  const dir = tmp();
+  const file = path.join(dir, 'nfd.md');
+  fs.writeFileSync(file, 'Ho\u0300a đọc la\u0323i tài liệu này trước khi gửi cho cả nhóm ở văn phòng.\n');
+  assert.match(node('lint.mjs', [file]).stdout, /- chữ gõ theo Unicode tổ hợp: 2 chữ, như Hòa, lại/);
+  const out = node('lint.mjs', ['--nfc', file]).stdout;
+  assert.match(out, /Đã đổi/);
+  assert.doesNotMatch(out, /tổ hợp/);
+  assert.equal(fs.readFileSync(file, 'utf8'), 'Hòa đọc lại tài liệu này trước khi gửi cho cả nhóm ở văn phòng.\n'.normalize('NFC'));
+});
